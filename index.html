@@ -1,14 +1,207 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hello World</title>
-  <style>
-    body { font-family: sans-serif; display: grid; place-items: center; height: 100vh; margin: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You are invited – Anna & David</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --wine:#5b1e2d; --rose:#f5eeee; --gold:#a8844a; --ink:#2b2226; --muted:#74666b; --line:#e3d6d6; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:"Jost",system-ui,sans-serif; color:var(--ink); background:#fff; line-height:1.65; }
+  h1,h2,h3 { font-family:"Italiana",Georgia,serif; font-weight:400; margin:0; }
+  a { color:inherit; }
+  nav { position:sticky; top:0; z-index:5; display:flex; justify-content:center; gap:22px; flex-wrap:wrap; padding:14px; background:rgba(255,255,255,.94); border-bottom:1px solid var(--line); font-size:.95rem; }
+  nav a { text-decoration:none; color:var(--muted); }
+  nav a:hover, nav a:focus-visible { color:var(--wine); outline:none; text-decoration:underline; }
+
+  .hero { background:var(--wine); color:#fff; text-align:center; padding:96px 20px 80px; }
+  .hero p { margin:0; letter-spacing:.04em; }
+  .hero h1 { font-size:clamp(3.2rem,13vw,7rem); line-height:1; margin:18px 0; }
+  .hero .amp { color:#d9bd85; }
+  .count { display:flex; justify-content:center; gap:14px; margin-top:34px; flex-wrap:wrap; }
+  .count div { border:1px solid rgba(255,255,255,.35); border-radius:14px; padding:12px 18px; min-width:78px; }
+  .count b { display:block; font-family:"Italiana",serif; font-size:2rem; font-weight:400; }
+  .count span { font-size:.8rem; opacity:.8; }
+
+  section { max-width:820px; margin:0 auto; padding:72px 20px; }
+  section.alt { max-width:none; background:var(--rose); }
+  section.alt > .in { max-width:820px; margin:0 auto; }
+  h2 { font-size:2.4rem; color:var(--wine); margin-bottom:16px; }
+  .lead { color:var(--muted); max-width:60ch; }
+
+  .timeline { list-style:none; margin:28px 0 0; padding:0 0 0 22px; border-left:2px solid var(--gold); }
+  .timeline li { position:relative; padding:0 0 26px 18px; }
+  .timeline li::before { content:""; position:absolute; left:-30px; top:8px; width:14px; height:14px; border-radius:50%; background:var(--gold); }
+  .timeline b { font-weight:500; color:var(--wine); }
+
+  .venue { display:grid; gap:24px; grid-template-columns:1fr 1fr; align-items:start; }
+  @media (max-width:640px){ .venue { grid-template-columns:1fr; } }
+  .btn { display:inline-block; background:var(--wine); color:#fff; border:0; border-radius:999px; padding:12px 26px; font:inherit; cursor:pointer; text-decoration:none; }
+  .btn:hover, .btn:focus-visible { background:#431521; outline:3px solid var(--gold); outline-offset:2px; }
+  .panel { background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px; }
+
+  label { display:block; font-size:.9rem; margin:14px 0 4px; }
+  input, select, textarea { width:100%; font:inherit; padding:12px 14px; border:1px solid #cdbcbc; border-radius:12px; background:#fff; }
+  input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--gold); outline-offset:1px; }
+
+  .finder input { border:2px solid var(--wine); border-radius:999px; font-size:1.1rem; padding:15px 20px; }
+  .sugg { list-style:none; padding:0; margin:8px 0 0; }
+  .sugg button { width:100%; text-align:left; font:inherit; background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 14px; margin-bottom:6px; cursor:pointer; display:flex; justify-content:space-between; }
+  .sugg button:hover, .sugg button:focus-visible { border-color:var(--gold); outline:none; }
+  .seat { background:var(--wine); color:#fff; border-radius:20px; padding:24px; text-align:center; margin-top:16px; }
+  .seat[hidden]{ display:none; }
+  .seat h3 { font-size:2.6rem; color:#e6cd9b; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; list-style:none; padding:0; margin:14px 0 0; }
+  .chips li { background:rgba(255,255,255,.14); border-radius:999px; padding:5px 13px; font-size:.92rem; }
+  .chips .me { background:#e6cd9b; color:var(--ink); font-weight:500; }
+
+  footer { background:var(--wine); color:#fff; text-align:center; padding:44px 20px; }
+  footer h2 { color:#fff; font-size:2rem; margin:0 0 6px; }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} }
+</style>
 </head>
 <body>
-  <h1>Hello, World!</h1>
+
+<nav aria-label="Sections">
+  <a href="#story">Our story</a><a href="#day">The day</a><a href="#venue">Venue</a><a href="#table">Find your table</a><a href="#rsvp">RSVP</a>
+</nav>
+
+<header class="hero">
+  <p id="kicker"></p>
+  <h1 id="names"></h1>
+  <p id="dateline"></p>
+  <div class="count" id="count" aria-live="off"></div>
+</header>
+
+<section id="story">
+  <h2>Our story</h2>
+  <p class="lead" id="storyText"></p>
+</section>
+
+<section class="alt" id="day"><div class="in">
+  <h2>The day</h2>
+  <ol class="timeline" id="timeline"></ol>
+</div></section>
+
+<section id="venue">
+  <h2>Venue</h2>
+  <div class="venue">
+    <div>
+      <h3 id="vName" style="font-size:1.8rem"></h3>
+      <p id="vAddr" class="lead"></p>
+      <p class="lead" id="vNote"></p>
+      <a class="btn" id="vMap" target="_blank" rel="noopener">Open in Maps</a>
+    </div>
+    <div class="panel"><b>Dress code</b><p id="dress" class="lead" style="margin:6px 0 0"></p></div>
+  </div>
+</section>
+
+<section class="alt" id="table"><div class="in finder">
+  <h2>Find your table</h2>
+  <p class="lead">Type your name to see where you are seated.</p>
+  <input id="q" type="search" placeholder="Your name" autocomplete="off" aria-label="Search your name">
+  <ul class="sugg" id="sugg"></ul>
+  <div class="seat" id="seat" hidden aria-live="polite"></div>
+</div></section>
+
+<section id="rsvp">
+  <h2>RSVP</h2>
+  <p class="lead">Please reply by <span id="rsvpBy"></span>. Your answer opens as a WhatsApp message to us.</p>
+  <div class="panel">
+    <label for="rName">Your name</label><input id="rName">
+    <label for="rAttend">Will you come?</label>
+    <select id="rAttend"><option>Yes, with joy</option><option>Sorry, I can't make it</option></select>
+    <label for="rGuests">Number of guests</label><input id="rGuests" type="number" min="1" max="10" value="1">
+    <label for="rNote">Message or dietary needs</label><textarea id="rNote" rows="3"></textarea>
+    <p><button class="btn" id="rSend" type="button">Send RSVP</button></p>
+  </div>
+</section>
+
+<footer>
+  <h2 id="footNames"></h2>
+  <p id="hashtag" style="margin:0;opacity:.85"></p>
+</footer>
+
+<script>
+  // ✏️ EDIT HERE – all your content lives in this one object (like a data/ folder).
+  const DATA = {
+    bride: "Anna", groom: "David",
+    dateISO: "2027-06-14T16:00:00",
+    dateText: "Saturday, 14 June 2027 · 4:00 PM",
+    hashtag: "#AnnaAndDavid2027",
+    story: "We met on a rainy evening in Colombo, shared one umbrella, and never really gave it back. Five years, many trips and one very good yes later, we would love for you to celebrate with us.",
+    venue: { name: "Rosewood Hall", address: "12 Galle Road, Colombo 03", note: "Free parking on site. Taxis can drop off at the main gate.", map: "https://maps.google.com/?q=Colombo" },
+    dress: "Formal. Soft pastels and earth tones are lovely.",
+    schedule: [
+      { time: "4:00 PM", title: "Ceremony", text: "Garden lawn. Please arrive by 3:45." },
+      { time: "5:00 PM", title: "Cocktails", text: "Drinks and canapés on the terrace." },
+      { time: "6:30 PM", title: "Dinner", text: "Find your table below." },
+      { time: "8:30 PM", title: "First dance and party", text: "Dancing until late." }
+    ],
+    rsvpBy: "1 May 2027",
+    whatsapp: "94771234567", // country code + number, no + or spaces
+    tables: [
+      { name: "Table 1", guests: ["Maria Perera","John Perera","Nimal Perera","Kamala Perera","Ruwan Perera","Sanduni Perera"] },
+      { name: "Table 2", guests: ["Peter Smith","Helen Smith","Tom Smith","Lucy Smith","Grace Smith","Sam Smith"] },
+      { name: "Table 3", guests: ["Kasun Silva","Dilani Silva","Chamara Fernando","Ishara Fernando","Nuwan Jayasuriya","Tharushi Jayasuriya"] }
+    ]
+  };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+
+  // Content
+  document.title = `You are invited – ${DATA.bride} & ${DATA.groom}`;
+  $("kicker").textContent = "Together with their families";
+  $("names").innerHTML = `${esc(DATA.bride)} <span class="amp">&amp;</span> ${esc(DATA.groom)}`;
+  $("dateline").textContent = DATA.dateText;
+  $("storyText").textContent = DATA.story;
+  $("timeline").innerHTML = DATA.schedule.map(s => `<li><b>${esc(s.time)} · ${esc(s.title)}</b><br><span class="lead">${esc(s.text)}</span></li>`).join("");
+  $("vName").textContent = DATA.venue.name; $("vAddr").textContent = DATA.venue.address; $("vNote").textContent = DATA.venue.note;
+  $("vMap").href = DATA.venue.map; $("dress").textContent = DATA.dress; $("rsvpBy").textContent = DATA.rsvpBy;
+  $("footNames").textContent = `${DATA.bride} & ${DATA.groom}`; $("hashtag").textContent = DATA.hashtag;
+
+  // Countdown
+  function tick() {
+    const d = Math.max(0, new Date(DATA.dateISO) - new Date());
+    const parts = [["Days", Math.floor(d/864e5)], ["Hours", Math.floor(d/36e5)%24], ["Minutes", Math.floor(d/6e4)%60], ["Seconds", Math.floor(d/1e3)%60]];
+    $("count").innerHTML = parts.map(([l,v]) => `<div><b>${v}</b><span>${l}</span></div>`).join("");
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Table finder
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+  const guests = DATA.tables.flatMap((t,i) => t.guests.map(g => ({ name:g, t:i })));
+  $("q").addEventListener("input", e => {
+    const v = norm(e.target.value), ul = $("sugg"); ul.innerHTML = ""; $("seat").hidden = true;
+    if (v.length < 2) return;
+    const hits = guests.filter(g => norm(g.name).includes(v)).slice(0,6);
+    if (!hits.length) { ul.innerHTML = `<li class="lead">No match yet. Try your first or last name.</li>`; return; }
+    hits.forEach(g => {
+      const li = document.createElement("li"), b = document.createElement("button");
+      b.innerHTML = `<span>${esc(g.name)}</span><span style="color:var(--muted)">${esc(DATA.tables[g.t].name)}</span>`;
+      b.onclick = () => show(g); li.appendChild(b); ul.appendChild(li);
+    });
+  });
+  function show(g) {
+    const t = DATA.tables[g.t];
+    $("seat").hidden = false;
+    $("seat").innerHTML = `<p style="margin:0">Welcome, ${esc(g.name.split(" ")[0])}. You are at</p><h3>${esc(t.name)}</h3>
+      <ul class="chips">${t.guests.map(n => `<li class="${n===g.name?"me":""}">${esc(n)}</li>`).join("")}</ul>`;
+    $("sugg").innerHTML = ""; $("q").value = g.name;
+  }
+
+  // RSVP → WhatsApp
+  $("rSend").onclick = () => {
+    const name = $("rName").value.trim();
+    if (!name) { $("rName").focus(); return; }
+    const msg = `RSVP for ${DATA.bride} & ${DATA.groom}\nName: ${name}\nReply: ${$("rAttend").value}\nGuests: ${$("rGuests").value}\nNote: ${$("rNote").value || "-"}`;
+    window.open(`https://wa.me/${DATA.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  };
+</script>
 </body>
 </html>
